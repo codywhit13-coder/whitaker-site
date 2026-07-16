@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://whitaker-portal.com/sitemap.xml
+Sitemap: https://whitakerautobody.com/sitemap.xml
