@@ -70,9 +70,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter&family=Kaushan+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter&family=Kaushan+Script:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter&family=Kaushan+Script:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
-  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
 </head>
 <body>
 
@@ -173,13 +174,13 @@
           <p>We&rsquo;re a family-run shop right here in Salem, and we handle a little bit of everything: towing, mechanical work, body repair, scrap metal, and used parts. If it has to do with your vehicle, chances are we can take care of it.</p>
           <p>Broke down on the side of the highway? Hunting for a part to finish a project? Give us a call. We&rsquo;ve been taking care of folks around Dent County for years.</p>
           <div class="aaa-badge-row">
-            <img src="images/AAA-logo.png" alt="AAA Approved Provider" class="aaa-logo">
+            <img src="images/AAA-logo.png" alt="AAA Approved Provider" class="aaa-logo" width="240" height="145">
             <span>Authorized AAA Service Provider</span>
           </div>
           <a href="/contact" class="btn btn-primary">Get in Touch</a>
         </div>
         <div class="about-image">
-          <img src="images/specialist.jpg" alt="Whitaker Auto Body &amp; Towing specialist" loading="lazy">
+          <img src="images/specialist.jpg" alt="Whitaker Auto Body &amp; Towing specialist" loading="lazy" width="1200" height="1200">
         </div>
       </div>
     </div>
@@ -220,7 +221,7 @@
           <p class="footer-tagline">Your Full-Service Auto Specialists<br>Whitaker Auto Body &amp; Towing LLC<br>3215 MO-19, Salem, MO 65560</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h3>Services</h3>
           <ul>
             <li><a href="/towing">Towing</a></li>
             <li><a href="/mechanical">Mechanical Repair</a></li>
@@ -230,7 +231,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Quick Links</h4>
+          <h3>Quick Links</h3>
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/contact">Contact</a></li>
@@ -238,7 +239,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h3>Contact</h3>
           <p><a href="tel:5737294533">(573) 729-4533</a></p>
           <p>3215 MO-19<br>Salem, MO 65560</p>
         </div>
