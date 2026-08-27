@@ -1,0 +1,41 @@
+name: Refresh Google rating
+
+# Keeps the AggregateRating (stars/review count) in index.html's structured
+# data in sync with the real Google Business Profile rating. Runs weekly and
+# can also be triggered manually from the Actions tab.
+#
+# Requires, under Settings -> Secrets and variables -> Actions:
+#   Secret    GOOGLE_PLACES_API_KEY
+#   Variable  GOOGLE_PLACE_ID
+
+on:
+  schedule:
+    - cron: '0 13 * * 1' # Every Monday at 8am America/Chicago (13:00 UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch live rating and update index.html
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GOOGLE_PLACE_ID: ${{ vars.GOOGLE_PLACE_ID }}
+        run: node scripts/refresh-reviews.mjs
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "No rating change — nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore: refresh Google rating/review count [automated]"
+          git push
