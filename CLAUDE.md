@@ -14,7 +14,7 @@ This file provides guidance to Claude Code when working in this repository.
   - Robots: `/robots.txt` — static, points to the sitemap above.
   - Structured data: a `WebSite` schema block (index.html only) plus an `AutoRepair` business schema repeated on every page, and a `ContactPage` schema on contact.html. The `AggregateRating` block inside index.html's `AutoRepair` schema is auto-refreshed from the live Google rating by `scripts/refresh-reviews.mjs` (see Do Not Touch).
   - Deployment: Cloudflare Pages (project `whitakerauto-site`) via GitHub Actions (`.github/workflows/deploy.yml`) on every push to `master`.
-- **Known open issue (as of 2026-12-29 GSC check):** the submitted sitemap shows 7 pages submitted, **0 indexed**. Worth a proper indexing audit — this predates and is unrelated to the name-consistency/redirect fixes made 2026-10-07.
+- **Indexing status (checked 2026-12-29):** `list_sitemaps` reports the submitted sitemap at 0/7 indexed, but that's stale/wrong — direct URL Inspection on all 7 pages confirms every one is "Submitted and indexed" with recent crawls and real impressions. Don't chase the sitemap number; trust URL Inspection instead.
 - **Do Not Touch:**
   - `scripts/refresh-reviews.mjs` and `.github/workflows/refresh-reviews.yml` — depend on repo secret `GOOGLE_PLACES_API_KEY` and repo variable `GOOGLE_PLACE_ID`. Never hardcode, print, or log these values.
   - `.github/workflows/deploy.yml` — depends on repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
