@@ -1,8 +1,8 @@
 # Deploy the Whitaker Auto Body marketing site to Cloudflare Pages.
 # Just edit your files in this folder, then run this script.
 $ErrorActionPreference = 'Stop'
-$src = "C:\Users\codyw\OneDrive\Documents\WhitakerAutoBody"
-$dst = "C:\Users\codyw\OneDrive\Documents\WhitakerAutoBody-deploy"
+$src = "D:\WhitakerAutoBody"
+$dst = "D:\WhitakerAutoBody-deploy"
 
 Write-Host "Preparing files..." -ForegroundColor Cyan
 Remove-Item -Recurse -Force $dst -ErrorAction SilentlyContinue
